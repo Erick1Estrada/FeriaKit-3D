@@ -8,7 +8,7 @@ async function abrirBase() {
       stock INTEGER NOT NULL CHECK(stock>=0),modelo TEXT NOT NULL);
     CREATE TABLE diseno(id INTEGER PRIMARY KEY,nombre TEXT NOT NULL,acabado TEXT NOT NULL);
     CREATE TABLE colocacion(diseno_id INTEGER NOT NULL REFERENCES diseno(id),
-      posicion INTEGER NOT NULL CHECK(posicion BETWEEN 0 AND 14),
+      posicion INTEGER NOT NULL CHECK(posicion BETWEEN 0 AND 34),
       secuencia INTEGER NOT NULL,codigo TEXT NOT NULL REFERENCES pieza(codigo),
       PRIMARY KEY(diseno_id,posicion), UNIQUE(diseno_id,secuencia));
     INSERT INTO diseno VALUES(1,'Stand 3 x 3','Bosque');
@@ -20,14 +20,14 @@ async function abrirBase() {
   return db;
 }
 
-// Posiciones 0 a 8 para muebles, 9 a 14 para paneles. La secuencia permite
+// Las casillas interiores preceden a los anclajes de pared. La secuencia permite
 // recuperar el orden de inserción, aunque se cambie la ubicación en la planta.
 function guardarEnBase(db,d) {
-  let panel=9,mueble=0;
+  let panel=d.lado*d.lado,mueble=0;
   db.run('BEGIN');
   try {
     db.run('DELETE FROM colocacion WHERE diseno_id=1');
-    db.run('UPDATE diseno SET acabado=? WHERE id=1',[acabados[d.tema].nombre]);
+    db.run('UPDATE diseno SET nombre=?,acabado=? WHERE id=1',['Stand '+d.lado+' x '+d.lado,acabados[d.tema].nombre]);
     for(const [i,id] of d.piezas.entries()){
       const p=catalogo.find(item=>item.id===id);
       const pos=p.modelo==='panel'?panel++:d.orden[mueble++];

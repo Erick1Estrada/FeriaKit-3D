@@ -10,7 +10,7 @@ function validarCatalogo(catalogo) {
     if (!/^[A-Z][0-9]{2}$/.test(p.id) || !p.nombre.trim() ||
         !Number.isSafeInteger(p.precio) || p.precio < 0 || p.precio > 10000000 ||
         !Number.isSafeInteger(p.stock) || p.stock < 0 ||
-        !['panel','barra','asiento','planta'].includes(p.modelo)) {
+        !['panel','barra','asiento','planta','silla','butaca','mesa','estante','pantalla','folletero','lampara','arbol'].includes(p.modelo)) {
       throw Error('Referencia inválida '+p.id);
     }
     vistos.add(p.id);

@@ -6,7 +6,7 @@
 
 ### ¿Qué es FeriaKit 3D?
 
-FeriaKit 3D es una aplicación web para diseñar un stand de feria de **3 × 3 metros** y calcular cuánto costaría montarlo. Mientras el usuario coloca paneles, mostradores y otros elementos, puede ver cómo queda el espacio, cuánto cuesta cada tipo de pieza y si hay suficientes unidades disponibles.
+FeriaKit 3D es una aplicación web para diseñar un stand de feria de **3 × 3 o 5 × 5 metros** y calcular cuánto costaría montarlo. Mientras el usuario coloca paneles, mostradores y otros elementos, puede ver cómo queda el espacio, cuánto cuesta cada tipo de pieza y si hay suficientes unidades disponibles.
 
 ### ¿Por qué desarrollamos esta aplicación?
 
@@ -18,14 +18,14 @@ Desarrollamos FeriaKit 3D para que el proveedor y el cliente puedan revisar junt
 
 Usamos las piezas del diseño para generar la cotización. Cada vez que agregamos o retiramos una pieza, la aplicación cuenta las unidades por código, consulta el precio y las existencias del catálogo y recalcula el total. Si falta algo, indica qué pieza falta y cuántas unidades se necesitan. Podemos probar otra distribución o sustituir una pieza y comparar el resultado.
 
-![Vista del stand de esquina con el catálogo de piezas y la cotización](docs/feriakit.png)
+![Vista de la versión original del stand de esquina con el catálogo de piezas y la cotización](docs/feriakit.png)
 
 ### ¿Cómo se utiliza?
 
 1. [Abre el simulador](https://feriakit-3d-uce.widestone8192.chatgpt.site) y pulsa **Restablecer ejemplo**. Arrastra sobre el stand para verlo desde distintos ángulos.
 2. Revisa **Cotización**. El diseño pide dos mostradores del mismo modelo y solo hay uno disponible.
 3. Pulsa **−** junto a **Mostrador**. Después pulsa **+** junto a **Mostrador compacto**. El cliente conserva dos superficies de atención y el proveedor puede cubrir el pedido con las piezas disponibles.
-4. Pulsa **Mover en 2D**, selecciona un mueble y toca una posición libre. Vuelve con **Ver en 3D** y prueba el acabado **Andino**. Mover un mueble cambia su ubicación y mantiene el precio.
+4. Mantén presionado un mueble y arrástralo en 3D o en **Mover en 2D**. Al soltarlo se ajusta a la casilla más cercana. Si está ocupada, las dos piezas intercambian posiciones. Arrastra el fondo en 3D para girar la cámara. **Deshacer** revierte el cambio.
 5. Con al menos una pieza y sin faltantes, pulsa **Descargar CSV** o **Imprimir / PDF**. Para incluir la imagen del stand, imprime desde la vista 3D.
 
 | Cambio en el ejemplo | Cálculo en USD | Total | Disponibilidad |
@@ -54,7 +54,7 @@ Abre **¿Qué hace cada algoritmo?** en el simulador para consultar las operacio
 
 ### ¿Con qué lo construimos y qué alcance tiene?
 
-Usamos **JavaScript** para los cálculos, **Three.js** para dibujar el stand y **SQLite** mediante **sql.js** para gestionar los datos en el navegador. El editor ofrece seis posiciones de pared y nueve interiores. Si WebGL no está disponible, el visor usa la CPU. El navegador conserva el borrador localmente cuando permite el almacenamiento.
+Usamos **JavaScript** para los cálculos, **Three.js** para dibujar el stand y **SQLite** mediante **sql.js** para gestionar los datos en el navegador. El tamaño de 5 × 5 m admite 25 muebles y 10 paneles. Los diseños anteriores se abren en 3 × 3 m con espacio para 9 muebles y 6 paneles. Cambia de tamaño junto al título. El catálogo incluye 13 referencias y filtros de muebles, exhibición y decoración. Los paneles se fijan al perímetro. Si WebGL no está disponible, el visor usa la CPU. El navegador conserva el borrador localmente cuando permite el almacenamiento.
 
 El prototipo usa precios y existencias ficticios. Los totales excluyen impuestos y transporte. Cada navegador trabaja por separado y la aplicación no reserva mercancía. Como siguiente paso proponemos probar el simulador con catálogos reales de proveedores de ferias y evaluar si les resultaría útil una suscripción.
 
@@ -71,7 +71,7 @@ El prototipo usa precios y existencias ficticios. Los totales excluyen impuestos
 
 ### What is FeriaKit 3D?
 
-FeriaKit 3D is a web app for designing a **3 × 3 metre exhibition booth** and estimating the cost of setting it up. As you add panels, counters and furniture, you can see the layout, the cost of each type of component and whether enough units are available.
+FeriaKit 3D is a web app for designing a **3 × 3 or 5 × 5 metre exhibition booth** and estimating the cost of setting it up. As you add panels, counters and furniture, you can see the layout, the cost of each type of component and whether enough units are available.
 
 ### Why did we build it?
 
@@ -83,7 +83,7 @@ We built FeriaKit 3D so suppliers and customers can review changes together **be
 
 The design supplies the list of parts for the quote. Whenever you add or remove a component, the app counts units by item code, checks the catalog for prices and stock, and recalculates the total. If an item is short, the app identifies it and shows how many units are missing. You can then try a different layout or swap in an available model and compare the result.
 
-![Corner booth with the parts catalog and itemized quote](docs/feriakit.png)
+![Original corner booth with the parts catalog and itemized quote](docs/feriakit.png)
 
 ### How do I use it?
 
@@ -92,7 +92,7 @@ The interface is in Spanish. The steps below use the labels shown on screen.
 1. [Open the simulator](https://feriakit-3d-uce.widestone8192.chatgpt.site) and select **Restablecer ejemplo** to load the sample. Drag to rotate the booth.
 2. Check **Cotización**. The design calls for two standard counters, but only one is available.
 3. Click **−** next to **Mostrador**, then **+** next to **Mostrador compacto**. This keeps two service points in the booth using available stock.
-4. Choose **Mover en 2D**, select a piece of furniture and click an empty position. Use **Ver en 3D** to return and try the **Andino** finish. Moving an item leaves the price unchanged.
+4. Click and hold a piece of furniture in 3D or **Mover en 2D**. Drag it and release to snap to the nearest slot. Dropping onto another item swaps their positions. Drag the background in 3D to rotate the camera or use **Deshacer** to undo a move.
 5. Once the design contains at least one item and all items are in stock, select **Descargar CSV** to export a spreadsheet or **Imprimir / PDF** to print or save a PDF. Print from the 3D view to include a rendering.
 
 | Sample change | Calculation in USD | Total | Availability |
@@ -121,7 +121,7 @@ Open **¿Qué hace cada algoritmo?** to inspect the operations in the simulator.
 
 ### What powers the app and what are its limits?
 
-We use **JavaScript** for calculations, **Three.js** for the booth and **SQLite** through **sql.js** for in-browser data. The editor offers six wall slots and nine interior positions. A CPU renderer handles devices without WebGL. The browser saves drafts locally when storage is available.
+We use **JavaScript** for calculations, **Three.js** for the booth and **SQLite** through **sql.js** for in-browser data. The 5 × 5 m booth fits 25 furnishings and 10 panels. Older designs open in the 3 × 3 m layout with 9 furniture slots and 6 wall slots. Select a size next to the title. The 13 catalog entries can be filtered by furniture, display and decor. Panels attach to the perimeter. A CPU renderer handles devices without WebGL. The browser saves drafts locally when storage is available.
 
 The prototype uses fictional prices and stock levels. Estimates exclude tax and delivery. Each browser works independently and the app does not reserve inventory. We propose testing the tool with suppliers’ own catalogs to assess whether a subscription would be useful.
 

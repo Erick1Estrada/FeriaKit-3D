@@ -19,12 +19,12 @@
 </header>
 <main>
 <section class="visual">
-  <div class="fila superior"><div><small class="ceja">ESTUDIO DE MONTAJE</small><h1>Stand de esquina</h1></div><div class="medida">3 × 3 m <span>9 m²</span></div></div>
+  <div class="fila superior"><div><small class="ceja">ESTUDIO DE MONTAJE</small><h1>Stand de esquina</h1></div><div class="medida"><div role="group" aria-label="Tamaño del stand" id="tamano"><button data-lado="3">3 × 3 m</button><button data-lado="5">5 × 5 m</button></div><span id="area"></span></div></div>
   <div id="espacio">
     <div id="visor"></div>
     <div id="planta" hidden></div>
     <div class="flotante"><button id="vista">Mover en 2D</button><button id="centrar">Centrar</button></div>
-    <small id="aviso">Arrastra para girar</small>
+    <small id="aviso">Arrastra un mueble para moverlo o el fondo para girar</small>
   </div>
   <div class="fila temas"><strong>Acabado</strong><div id="temas"></div></div>
   <div class="fila estado"><span id="estado" role="status">Iniciando SQLite…</span><button id="base">Guardar SQLite</button></div>
@@ -32,6 +32,7 @@
 </section>
 <section class="lateral">
  <div class="fila"><h2>Catálogo</h2><small id="cuenta"></small></div>
+ <div id="filtros" role="group" aria-label="Filtrar catálogo"></div>
  <div id="controles"></div>
  <div class="fila"><h2>Cotización</h2><small>USD</small></div>
  <div id="filas"></div>
