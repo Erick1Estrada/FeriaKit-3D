@@ -1,0 +1,1050 @@
+{
+  "semilla": 20261213,
+  "node": "v24.24.0",
+  "plataforma": "linux",
+  "arquitectura": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "repeticiones": 3,
+  "series": [
+    {
+      "nombre": "burbuja",
+      "n": 10,
+      "tipo": "Ascendente",
+      "comparaciones": 45,
+      "escrituras": 90,
+      "tiempos": [
+        0.001452,
+        0.001403,
+        0.001219
+      ],
+      "media": 0.0013579999999999998
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10,
+      "tipo": "Ascendente",
+      "comparaciones": 45,
+      "escrituras": 10,
+      "tiempos": [
+        0.00255,
+        0.002161,
+        0.000638
+      ],
+      "media": 0.0017829999999999999
+    },
+    {
+      "nombre": "insercion",
+      "n": 10,
+      "tipo": "Ascendente",
+      "comparaciones": 45,
+      "escrituras": 54,
+      "tiempos": [
+        0.000938,
+        0.000478,
+        0.000554
+      ],
+      "media": 0.0006566666666666668
+    },
+    {
+      "nombre": "shell",
+      "n": 10,
+      "tipo": "Ascendente",
+      "comparaciones": 27,
+      "escrituras": 35,
+      "tiempos": [
+        0.00178,
+        0.000495,
+        0.000386
+      ],
+      "media": 0.0008870000000000001
+    },
+    {
+      "nombre": "burbuja",
+      "n": 10,
+      "tipo": "Descendente",
+      "comparaciones": 9,
+      "escrituras": 0,
+      "tiempos": [
+        0.000424,
+        0.000251,
+        0.000247
+      ],
+      "media": 0.00030733333333333334
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10,
+      "tipo": "Descendente",
+      "comparaciones": 45,
+      "escrituras": 0,
+      "tiempos": [
+        0.000535,
+        0.00027,
+        0.000236
+      ],
+      "media": 0.0003469999999999999
+    },
+    {
+      "nombre": "insercion",
+      "n": 10,
+      "tipo": "Descendente",
+      "comparaciones": 9,
+      "escrituras": 9,
+      "tiempos": [
+        0.000306,
+        0.000201,
+        0.000216
+      ],
+      "media": 0.00024100000000000003
+    },
+    {
+      "nombre": "shell",
+      "n": 10,
+      "tipo": "Descendente",
+      "comparaciones": 22,
+      "escrituras": 22,
+      "tiempos": [
+        0.000461,
+        0.000247,
+        0.00024
+      ],
+      "media": 0.000316
+    },
+    {
+      "nombre": "burbuja",
+      "n": 10,
+      "tipo": "Aleatorio",
+      "comparaciones": 45,
+      "escrituras": 34,
+      "tiempos": [
+        0.000591,
+        0.000415,
+        0.000367
+      ],
+      "media": 0.0004576666666666666
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10,
+      "tipo": "Aleatorio",
+      "comparaciones": 45,
+      "escrituras": 14,
+      "tiempos": [
+        0.000573,
+        0.000285,
+        0.000247
+      ],
+      "media": 0.00036833333333333336
+    },
+    {
+      "nombre": "insercion",
+      "n": 10,
+      "tipo": "Aleatorio",
+      "comparaciones": 24,
+      "escrituras": 26,
+      "tiempos": [
+        0.000702,
+        0.00024,
+        0.000211
+      ],
+      "media": 0.0003843333333333333
+    },
+    {
+      "nombre": "shell",
+      "n": 10,
+      "tipo": "Aleatorio",
+      "comparaciones": 27,
+      "escrituras": 31,
+      "tiempos": [
+        0.000531,
+        0.000307,
+        0.00025
+      ],
+      "media": 0.0003626666666666667
+    },
+    {
+      "nombre": "burbuja",
+      "n": 10,
+      "tipo": "Repetido",
+      "comparaciones": 44,
+      "escrituras": 38,
+      "tiempos": [
+        0.000603,
+        0.000345,
+        0.000294
+      ],
+      "media": 0.00041400000000000003
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10,
+      "tipo": "Repetido",
+      "comparaciones": 45,
+      "escrituras": 10,
+      "tiempos": [
+        0.0005,
+        0.000292,
+        0.000241
+      ],
+      "media": 0.00034433333333333337
+    },
+    {
+      "nombre": "insercion",
+      "n": 10,
+      "tipo": "Repetido",
+      "comparaciones": 26,
+      "escrituras": 28,
+      "tiempos": [
+        0.000393,
+        0.000257,
+        0.000226
+      ],
+      "media": 0.000292
+    },
+    {
+      "nombre": "shell",
+      "n": 10,
+      "tipo": "Repetido",
+      "comparaciones": 28,
+      "escrituras": 31,
+      "tiempos": [
+        0.00049,
+        0.000355,
+        0.000267
+      ],
+      "media": 0.0003706666666666667
+    },
+    {
+      "nombre": "burbuja",
+      "n": 10,
+      "tipo": "Casi ordenado",
+      "comparaciones": 45,
+      "escrituras": 30,
+      "tiempos": [
+        0.000507,
+        0.000325,
+        0.000248
+      ],
+      "media": 0.00036
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10,
+      "tipo": "Casi ordenado",
+      "comparaciones": 45,
+      "escrituras": 2,
+      "tiempos": [
+        0.000396,
+        0.000354,
+        0.000353
+      ],
+      "media": 0.0003676666666666667
+    },
+    {
+      "nombre": "insercion",
+      "n": 10,
+      "tipo": "Casi ordenado",
+      "comparaciones": 22,
+      "escrituras": 24,
+      "tiempos": [
+        0.000547,
+        0.001988,
+        0.00035
+      ],
+      "media": 0.0009616666666666667
+    },
+    {
+      "nombre": "shell",
+      "n": 10,
+      "tipo": "Casi ordenado",
+      "comparaciones": 32,
+      "escrituras": 37,
+      "tiempos": [
+        0.000739,
+        0.000419,
+        0.000383
+      ],
+      "media": 0.0005136666666666666
+    },
+    {
+      "nombre": "burbuja",
+      "n": 100,
+      "tipo": "Ascendente",
+      "comparaciones": 4950,
+      "escrituras": 9900,
+      "tiempos": [
+        0.0251,
+        0.025538,
+        0.093785
+      ],
+      "media": 0.048140999999999996
+    },
+    {
+      "nombre": "seleccion",
+      "n": 100,
+      "tipo": "Ascendente",
+      "comparaciones": 4950,
+      "escrituras": 100,
+      "tiempos": [
+        0.012003,
+        0.013249,
+        0.034811
+      ],
+      "media": 0.020021
+    },
+    {
+      "nombre": "insercion",
+      "n": 100,
+      "tipo": "Ascendente",
+      "comparaciones": 4950,
+      "escrituras": 5049,
+      "tiempos": [
+        0.012513,
+        0.011459,
+        0.011606
+      ],
+      "media": 0.011859333333333333
+    },
+    {
+      "nombre": "shell",
+      "n": 100,
+      "tipo": "Ascendente",
+      "comparaciones": 668,
+      "escrituras": 763,
+      "tiempos": [
+        0.00411,
+        0.003755,
+        0.003392
+      ],
+      "media": 0.003752333333333333
+    },
+    {
+      "nombre": "burbuja",
+      "n": 100,
+      "tipo": "Descendente",
+      "comparaciones": 99,
+      "escrituras": 0,
+      "tiempos": [
+        0.000465,
+        0.000409,
+        0.000364
+      ],
+      "media": 0.00041266666666666665
+    },
+    {
+      "nombre": "seleccion",
+      "n": 100,
+      "tipo": "Descendente",
+      "comparaciones": 4950,
+      "escrituras": 0,
+      "tiempos": [
+        0.012954,
+        0.010521,
+        0.010664
+      ],
+      "media": 0.011379666666666668
+    },
+    {
+      "nombre": "insercion",
+      "n": 100,
+      "tipo": "Descendente",
+      "comparaciones": 99,
+      "escrituras": 99,
+      "tiempos": [
+        0.000621,
+        0.000638,
+        0.000577
+      ],
+      "media": 0.000612
+    },
+    {
+      "nombre": "shell",
+      "n": 100,
+      "tipo": "Descendente",
+      "comparaciones": 503,
+      "escrituras": 503,
+      "tiempos": [
+        0.002888,
+        0.002716,
+        0.002686
+      ],
+      "media": 0.002763333333333333
+    },
+    {
+      "nombre": "burbuja",
+      "n": 100,
+      "tipo": "Aleatorio",
+      "comparaciones": 4797,
+      "escrituras": 5340,
+      "tiempos": [
+        0.022749,
+        0.061819,
+        0.016906
+      ],
+      "media": 0.03382466666666667
+    },
+    {
+      "nombre": "seleccion",
+      "n": 100,
+      "tipo": "Aleatorio",
+      "comparaciones": 4950,
+      "escrituras": 192,
+      "tiempos": [
+        0.075902,
+        0.01268,
+        0.010814
+      ],
+      "media": 0.033132
+    },
+    {
+      "nombre": "insercion",
+      "n": 100,
+      "tipo": "Aleatorio",
+      "comparaciones": 2761,
+      "escrituras": 2769,
+      "tiempos": [
+        0.056764,
+        0.009381,
+        0.007398
+      ],
+      "media": 0.024514333333333336
+    },
+    {
+      "nombre": "shell",
+      "n": 100,
+      "tipo": "Aleatorio",
+      "comparaciones": 835,
+      "escrituras": 887,
+      "tiempos": [
+        0.007684,
+        0.005052,
+        0.032698
+      ],
+      "media": 0.015144666666666667
+    },
+    {
+      "nombre": "burbuja",
+      "n": 100,
+      "tipo": "Repetido",
+      "comparaciones": 4719,
+      "escrituras": 4284,
+      "tiempos": [
+        0.025143,
+        0.024683,
+        0.024752
+      ],
+      "media": 0.02485933333333333
+    },
+    {
+      "nombre": "seleccion",
+      "n": 100,
+      "tipo": "Repetido",
+      "comparaciones": 4950,
+      "escrituras": 178,
+      "tiempos": [
+        0.014883,
+        0.013936,
+        0.011776
+      ],
+      "media": 0.013531666666666666
+    },
+    {
+      "nombre": "insercion",
+      "n": 100,
+      "tipo": "Repetido",
+      "comparaciones": 2239,
+      "escrituras": 2241,
+      "tiempos": [
+        0.011763,
+        0.100054,
+        0.008253
+      ],
+      "media": 0.040023333333333334
+    },
+    {
+      "nombre": "shell",
+      "n": 100,
+      "tipo": "Repetido",
+      "comparaciones": 681,
+      "escrituras": 714,
+      "tiempos": [
+        0.008409,
+        0.005536,
+        0.00544
+      ],
+      "media": 0.006461666666666667
+    },
+    {
+      "nombre": "burbuja",
+      "n": 100,
+      "tipo": "Casi ordenado",
+      "comparaciones": 2739,
+      "escrituras": 126,
+      "tiempos": [
+        0.013157,
+        0.011821,
+        0.012689
+      ],
+      "media": 0.012555666666666666
+    },
+    {
+      "nombre": "seleccion",
+      "n": 100,
+      "tipo": "Casi ordenado",
+      "comparaciones": 4950,
+      "escrituras": 2,
+      "tiempos": [
+        0.013976,
+        0.014057,
+        0.013166
+      ],
+      "media": 0.013733
+    },
+    {
+      "nombre": "insercion",
+      "n": 100,
+      "tipo": "Casi ordenado",
+      "comparaciones": 162,
+      "escrituras": 162,
+      "tiempos": [
+        0.001275,
+        0.001384,
+        0.001271
+      ],
+      "media": 0.0013099999999999997
+    },
+    {
+      "nombre": "shell",
+      "n": 100,
+      "tipo": "Casi ordenado",
+      "comparaciones": 565,
+      "escrituras": 566,
+      "tiempos": [
+        0.005268,
+        0.005067,
+        0.005229
+      ],
+      "media": 0.005188000000000001
+    },
+    {
+      "nombre": "burbuja",
+      "n": 1000,
+      "tipo": "Ascendente",
+      "comparaciones": 499500,
+      "escrituras": 999000,
+      "tiempos": [
+        2.488823,
+        1.405879,
+        1.408536
+      ],
+      "media": 1.767746
+    },
+    {
+      "nombre": "seleccion",
+      "n": 1000,
+      "tipo": "Ascendente",
+      "comparaciones": 499500,
+      "escrituras": 1000,
+      "tiempos": [
+        0.877437,
+        0.930231,
+        0.897575
+      ],
+      "media": 0.9017476666666667
+    },
+    {
+      "nombre": "insercion",
+      "n": 1000,
+      "tipo": "Ascendente",
+      "comparaciones": 499500,
+      "escrituras": 500499,
+      "tiempos": [
+        0.904996,
+        0.89774,
+        0.933111
+      ],
+      "media": 0.9119489999999999
+    },
+    {
+      "nombre": "shell",
+      "n": 1000,
+      "tipo": "Ascendente",
+      "comparaciones": 11716,
+      "escrituras": 12706,
+      "tiempos": [
+        0.052765,
+        0.052702,
+        0.092249
+      ],
+      "media": 0.06590533333333333
+    },
+    {
+      "nombre": "burbuja",
+      "n": 1000,
+      "tipo": "Descendente",
+      "comparaciones": 999,
+      "escrituras": 0,
+      "tiempos": [
+        0.00373,
+        0.00347,
+        0.004644
+      ],
+      "media": 0.003948
+    },
+    {
+      "nombre": "seleccion",
+      "n": 1000,
+      "tipo": "Descendente",
+      "comparaciones": 499500,
+      "escrituras": 0,
+      "tiempos": [
+        1.164692,
+        1.076957,
+        1.179668
+      ],
+      "media": 1.140439
+    },
+    {
+      "nombre": "insercion",
+      "n": 1000,
+      "tipo": "Descendente",
+      "comparaciones": 999,
+      "escrituras": 999,
+      "tiempos": [
+        0.003423,
+        0.003011,
+        0.002936
+      ],
+      "media": 0.0031233333333333334
+    },
+    {
+      "nombre": "shell",
+      "n": 1000,
+      "tipo": "Descendente",
+      "comparaciones": 8006,
+      "escrituras": 8006,
+      "tiempos": [
+        0.040341,
+        0.040031,
+        0.04052
+      ],
+      "media": 0.04029733333333333
+    },
+    {
+      "nombre": "burbuja",
+      "n": 1000,
+      "tipo": "Aleatorio",
+      "comparaciones": 498972,
+      "escrituras": 499654,
+      "tiempos": [
+        1.381471,
+        1.342758,
+        1.239808
+      ],
+      "media": 1.3213456666666665
+    },
+    {
+      "nombre": "seleccion",
+      "n": 1000,
+      "tipo": "Aleatorio",
+      "comparaciones": 499500,
+      "escrituras": 1986,
+      "tiempos": [
+        0.903134,
+        0.86399,
+        0.91249
+      ],
+      "media": 0.8932046666666666
+    },
+    {
+      "nombre": "insercion",
+      "n": 1000,
+      "tipo": "Aleatorio",
+      "comparaciones": 250822,
+      "escrituras": 250826,
+      "tiempos": [
+        0.47059,
+        0.431695,
+        0.447424
+      ],
+      "media": 0.449903
+    },
+    {
+      "nombre": "shell",
+      "n": 1000,
+      "tipo": "Aleatorio",
+      "comparaciones": 15221,
+      "escrituras": 15740,
+      "tiempos": [
+        0.121808,
+        0.111084,
+        0.103427
+      ],
+      "media": 0.11210633333333332
+    },
+    {
+      "nombre": "burbuja",
+      "n": 1000,
+      "tipo": "Repetido",
+      "comparaciones": 485805,
+      "escrituras": 419030,
+      "tiempos": [
+        1.171045,
+        1.116398,
+        1.179223
+      ],
+      "media": 1.1555553333333333
+    },
+    {
+      "nombre": "seleccion",
+      "n": 1000,
+      "tipo": "Repetido",
+      "comparaciones": 499500,
+      "escrituras": 1778,
+      "tiempos": [
+        1.474638,
+        0.894546,
+        0.888601
+      ],
+      "media": 1.0859283333333332
+    },
+    {
+      "nombre": "insercion",
+      "n": 1000,
+      "tipo": "Repetido",
+      "comparaciones": 210514,
+      "escrituras": 210514,
+      "tiempos": [
+        0.375023,
+        0.413123,
+        0.423438
+      ],
+      "media": 0.40386133333333335
+    },
+    {
+      "nombre": "shell",
+      "n": 1000,
+      "tipo": "Repetido",
+      "comparaciones": 9923,
+      "escrituras": 10285,
+      "tiempos": [
+        0.072646,
+        0.066858,
+        0.06053
+      ],
+      "media": 0.066678
+    },
+    {
+      "nombre": "burbuja",
+      "n": 1000,
+      "tipo": "Casi ordenado",
+      "comparaciones": 424034,
+      "escrituras": 15532,
+      "tiempos": [
+        0.841781,
+        0.799351,
+        1.114747
+      ],
+      "media": 0.9186263333333334
+    },
+    {
+      "nombre": "seleccion",
+      "n": 1000,
+      "tipo": "Casi ordenado",
+      "comparaciones": 499500,
+      "escrituras": 20,
+      "tiempos": [
+        0.817967,
+        2.568206,
+        0.92985
+      ],
+      "media": 1.4386743333333332
+    },
+    {
+      "nombre": "insercion",
+      "n": 1000,
+      "tipo": "Casi ordenado",
+      "comparaciones": 8765,
+      "escrituras": 8765,
+      "tiempos": [
+        0.018026,
+        0.017204,
+        0.017174
+      ],
+      "media": 0.017467999999999997
+    },
+    {
+      "nombre": "shell",
+      "n": 1000,
+      "tipo": "Casi ordenado",
+      "comparaciones": 10519,
+      "escrituras": 10534,
+      "tiempos": [
+        0.066216,
+        0.061912,
+        0.054068
+      ],
+      "media": 0.060732
+    },
+    {
+      "nombre": "burbuja",
+      "n": 10000,
+      "tipo": "Ascendente",
+      "comparaciones": 49995000,
+      "escrituras": 99990000,
+      "tiempos": [
+        179.524938,
+        221.876615,
+        251.383137
+      ],
+      "media": 217.59489666666664
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10000,
+      "tipo": "Ascendente",
+      "comparaciones": 49995000,
+      "escrituras": 10000,
+      "tiempos": [
+        163.432804,
+        113.285355,
+        111.952346
+      ],
+      "media": 129.556835
+    },
+    {
+      "nombre": "insercion",
+      "n": 10000,
+      "tipo": "Ascendente",
+      "comparaciones": 49995000,
+      "escrituras": 50004999,
+      "tiempos": [
+        120.208385,
+        99.66638,
+        94.182821
+      ],
+      "media": 104.685862
+    },
+    {
+      "nombre": "shell",
+      "n": 10000,
+      "tipo": "Ascendente",
+      "comparaciones": 172578,
+      "escrituras": 182565,
+      "tiempos": [
+        0.751488,
+        0.676561,
+        0.981194
+      ],
+      "media": 0.803081
+    },
+    {
+      "nombre": "burbuja",
+      "n": 10000,
+      "tipo": "Descendente",
+      "comparaciones": 9999,
+      "escrituras": 0,
+      "tiempos": [
+        0.018909,
+        0.017768,
+        0.018722
+      ],
+      "media": 0.018466333333333335
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10000,
+      "tipo": "Descendente",
+      "comparaciones": 49995000,
+      "escrituras": 0,
+      "tiempos": [
+        85.909591,
+        87.091812,
+        92.998814
+      ],
+      "media": 88.666739
+    },
+    {
+      "nombre": "insercion",
+      "n": 10000,
+      "tipo": "Descendente",
+      "comparaciones": 9999,
+      "escrituras": 9999,
+      "tiempos": [
+        0.028465,
+        0.027869,
+        0.027822
+      ],
+      "media": 0.028052000000000004
+    },
+    {
+      "nombre": "shell",
+      "n": 10000,
+      "tipo": "Descendente",
+      "comparaciones": 120005,
+      "escrituras": 120005,
+      "tiempos": [
+        0.595473,
+        0.595476,
+        0.656732
+      ],
+      "media": 0.6158936666666667
+    },
+    {
+      "nombre": "burbuja",
+      "n": 10000,
+      "tipo": "Aleatorio",
+      "comparaciones": 49994370,
+      "escrituras": 50155350,
+      "tiempos": [
+        151.348845,
+        181.94162,
+        179.107398
+      ],
+      "media": 170.7992876666667
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10000,
+      "tipo": "Aleatorio",
+      "comparaciones": 49995000,
+      "escrituras": 19976,
+      "tiempos": [
+        92.032133,
+        96.175685,
+        88.917688
+      ],
+      "media": 92.37516866666665
+    },
+    {
+      "nombre": "insercion",
+      "n": 10000,
+      "tipo": "Aleatorio",
+      "comparaciones": 25087664,
+      "escrituras": 25087674,
+      "tiempos": [
+        50.686703,
+        56.844556,
+        46.879942
+      ],
+      "media": 51.47040033333334
+    },
+    {
+      "nombre": "shell",
+      "n": 10000,
+      "tipo": "Aleatorio",
+      "comparaciones": 272349,
+      "escrituras": 277429,
+      "tiempos": [
+        2.381882,
+        1.960626,
+        2.000321
+      ],
+      "media": 2.114276333333333
+    },
+    {
+      "nombre": "burbuja",
+      "n": 10000,
+      "tipo": "Repetido",
+      "comparaciones": 49216872,
+      "escrituras": 43662162,
+      "tiempos": [
+        145.706496,
+        168.372236,
+        161.015248
+      ],
+      "media": 158.36466
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10000,
+      "tipo": "Repetido",
+      "comparaciones": 49995000,
+      "escrituras": 17614,
+      "tiempos": [
+        84.167695,
+        87.390499,
+        84.287114
+      ],
+      "media": 85.28176933333334
+    },
+    {
+      "nombre": "insercion",
+      "n": 10000,
+      "tipo": "Repetido",
+      "comparaciones": 21841079,
+      "escrituras": 21841080,
+      "tiempos": [
+        40.947314,
+        39.693145,
+        42.055256
+      ],
+      "media": 40.89857166666666
+    },
+    {
+      "nombre": "shell",
+      "n": 10000,
+      "tipo": "Repetido",
+      "comparaciones": 147055,
+      "escrituras": 150910,
+      "tiempos": [
+        1.184364,
+        1.069799,
+        1.034014
+      ],
+      "media": 1.0960590000000001
+    },
+    {
+      "nombre": "burbuja",
+      "n": 10000,
+      "tipo": "Casi ordenado",
+      "comparaciones": 49804964,
+      "escrituras": 1353444,
+      "tiempos": [
+        98.432116,
+        97.626187,
+        97.767267
+      ],
+      "media": 97.94185666666665
+    },
+    {
+      "nombre": "seleccion",
+      "n": 10000,
+      "tipo": "Casi ordenado",
+      "comparaciones": 49995000,
+      "escrituras": 200,
+      "tiempos": [
+        86.092654,
+        84.154505,
+        86.074854
+      ],
+      "media": 85.44067100000001
+    },
+    {
+      "nombre": "insercion",
+      "n": 10000,
+      "tipo": "Casi ordenado",
+      "comparaciones": 686721,
+      "escrituras": 686721,
+      "tiempos": [
+        1.284262,
+        1.226627,
+        1.278866
+      ],
+      "media": 1.2632516666666664
+    },
+    {
+      "nombre": "shell",
+      "n": 10000,
+      "tipo": "Casi ordenado",
+      "comparaciones": 180378,
+      "escrituras": 180535,
+      "tiempos": [
+        1.416595,
+        1.236848,
+        1.293085
+      ],
+      "media": 1.3155093333333334
+    }
+  ]
+}

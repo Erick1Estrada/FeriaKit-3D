@@ -1,21 +1,57 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FeriaKit 3D · Estudio</title>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103848">
+<title>FeriaKit 3D | Estudio de montaje</title>
 <link rel="stylesheet" href="src/estilo.css">
-<header><strong>FeriaKit <b>3D</b></strong><span>Estudio de montaje</span><button id="reiniciar">Restablecer ejemplo</button></header>
+</head>
+<body>
+<header>
+  <div class="marca"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><path d="M3 8 16 1l13 7-13 7Z" fill="#90ebc3"/><path d="M3 11 14 17v14L3 24Z" fill="#2ec19c"/><path d="m18 17 11-6v6l-11 6Z" fill="#ebfff9"/></svg>FeriaKit <b>3D</b></div>
+  <div class="archivo">
+    <button id="deshacer" disabled>Deshacer</button>
+    <button id="reiniciar">Restablecer ejemplo</button>
+    <button id="abrir">Abrir diseño</button><input id="archivo" type="file" accept=".json" hidden>
+    <button id="guardar">Guardar diseño</button>
+  </div>
+</header>
 <main>
 <section class="visual">
-<div class="fila"><h1>Stand de esquina</h1><label>Acabado <select id="tema"></select></label></div>
-<div id="espacio"><div id="visor"></div><div id="planta" hidden></div>
-<div class="flotante"><button id="vista">Ver planta 2D</button><button id="centrar">Centrar</button></div>
-<small id="aviso">Arrastra para girar</small></div>
-<p id="estado" role="status">Iniciando el catálogo…</p>
-<details><summary>¿Qué hace cada algoritmo?</summary><div id="metricas"></div></details>
+  <div class="fila superior"><div><small class="ceja">ESTUDIO DE MONTAJE</small><h1>Stand de esquina</h1></div><div class="medida">3 × 3 m <span>9 m²</span></div></div>
+  <div id="espacio">
+    <div id="visor"></div>
+    <div id="planta" hidden></div>
+    <div class="flotante"><button id="vista">Mover en 2D</button><button id="centrar">Centrar</button></div>
+    <small id="aviso">Arrastra para girar</small>
+  </div>
+  <div class="fila temas"><strong>Acabado</strong><div id="temas"></div></div>
+  <div class="fila estado"><span id="estado" role="status">Iniciando SQLite…</span><button id="base">Guardar SQLite</button></div>
+  <details id="analisis"><summary>¿Qué hace cada algoritmo?</summary><div id="metricas"></div></details>
 </section>
-<section class="lateral"><div class="fila"><h2>Piezas del stand</h2><span>3 × 3 m</span></div>
-<div id="controles"></div><h2>Cotización</h2><div id="filas"></div>
-<div class="total"><span>Total estimado</span><strong id="total"></strong></div>
-<div id="alerta" role="status"></div>
-<div class="acciones"><button id="csv" class="primario">Descargar CSV</button><button id="base">Guardar SQLite</button></div>
-<small>Precios de ejemplo en USD. Sin impuestos ni transporte.</small>
-</section></main>
-<script src="lib/three.min.js"></script><script src="lib/sql-asm.js"></script>
-<script src="src/catalogo.js"></script><script src="src/tema.js"></script><script src="src/algoritmos.js"></script><script src="src/datos.js"></script><script src="src/escena.js"></script><script src="src/app.js"></script></html>
+<section class="lateral">
+ <div class="fila"><h2>Catálogo</h2><small id="cuenta"></small></div>
+ <div id="controles"></div>
+ <div class="fila"><h2>Cotización</h2><small>USD</small></div>
+ <div id="filas"></div>
+ <div class="total"><span>Total estimado</span><strong id="total" aria-live="polite"></strong></div>
+ <div id="alerta" role="status"></div>
+ <button id="resolver" hidden>Ajustar al stock</button>
+ <div class="acciones"><button id="imprimir" class="principal" disabled>Imprimir / PDF</button><button id="csv" disabled>Descargar CSV</button></div>
+ <small>Precios ficticios. Sin impuestos ni transporte.</small>
+</section>
+</main>
+<aside id="impreso"></aside>
+<div id="mensaje" hidden role="status"></div>
+<script src="lib/three.min.js"></script>
+<script src="lib/sql-asm.js"></script>
+<script src="src/catalogo.js"></script>
+<script src="src/tema.js"></script>
+<script src="src/algoritmos.js"></script>
+<script src="src/diseno.js"></script>
+<script src="src/datos.js"></script>
+<script src="src/renderCPU.js"></script>
+<script src="src/escena.js"></script>
+<script src="src/app.js"></script>
+</body></html>

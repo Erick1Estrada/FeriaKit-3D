@@ -1,6 +1,13 @@
 # Cómo trabajar en paralelo
 
-Erick integra los cambios. Jericó modifica src/catalogo.js, Christian modifica src/tema.js y Nahomy añade pruebas en tests/escenarios.test.js. Son responsabilidades propuestas. Cada integrante prepara su propio cambio y lo explica.
+Las tareas iniciales ya están integradas en main. Reparto para el ensayo del equipo
+
+- Erick dirige la demo y revisa el cambio de $122 a $97.
+- Jericó comprueba el catálogo y la alternativa de $115.
+- Christian explica los acabados y las funciones de ordenación.
+- Nahomy comprueba el límite de existencias y el importe corregido.
+
+Los pasos de creación de ramas son para cambios futuros. Si el equipo ya tiene una copia clonada, basta con sincronizar main y luego ejecutar las pruebas. El enlace web corresponde a una publicación independiente. Un cambio en GitHub requiere volver a publicar el simulador para que aparezca en la web.
 
 ## Primera vez
 
@@ -18,13 +25,13 @@ git pull --ff-only origin main
 Con la copia limpia de main actualizada, elige una rama nueva. Ejemplo para Jericó
 
 ```powershell
-git switch -c jerico/catalogo
+git switch -c jerico/ficha-catalogo
 # Editar y guardar src/catalogo.js
 node --test
 git diff -- src/catalogo.js
 git add src/catalogo.js
-git commit -m "Agrega una referencia al catálogo"
-git push -u origin jerico/catalogo
+git commit -m "Aclara las medidas del catálogo"
+git push -u origin jerico/ficha-catalogo
 ```
 
 En GitHub, abre una solicitud de incorporación (pull request) a main y describe la prueba. Erick revisa el cambio y lo integra una vez comprobado. GitHub no actualiza automáticamente las copias locales.
