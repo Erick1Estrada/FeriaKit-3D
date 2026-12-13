@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FeriaKit 3D · Estudio</title>
+<link rel="stylesheet" href="src/estilo.css">
+<header><strong>FeriaKit <b>3D</b></strong><span>Estudio de montaje</span><button id="reiniciar">Restablecer ejemplo</button></header>
+<main>
+<section class="visual">
+<div class="fila"><h1>Stand de esquina</h1><label>Acabado <select id="tema"></select></label></div>
+<div id="espacio"><div id="visor"></div><div id="planta" hidden></div>
+<div class="flotante"><button id="vista">Ver planta 2D</button><button id="centrar">Centrar</button></div>
+<small id="aviso">Arrastra para girar</small></div>
+<p id="estado" role="status">Iniciando el catálogo…</p>
+<details><summary>¿Qué hace cada algoritmo?</summary><div id="metricas"></div></details>
+</section>
+<section class="lateral"><div class="fila"><h2>Piezas del stand</h2><span>3 × 3 m</span></div>
+<div id="controles"></div><h2>Cotización</h2><div id="filas"></div>
+<div class="total"><span>Total estimado</span><strong id="total"></strong></div>
+<div id="alerta" role="status"></div>
+<div class="acciones"><button id="csv" class="primario">Descargar CSV</button><button id="base">Guardar SQLite</button></div>
+<small>Precios de ejemplo en USD. Sin impuestos ni transporte.</small>
+</section></main>
+<script src="lib/three.min.js"></script><script src="lib/sql-asm.js"></script>
+<script src="src/catalogo.js"></script><script src="src/tema.js"></script><script src="src/algoritmos.js"></script><script src="src/datos.js"></script><script src="src/escena.js"></script><script src="src/app.js"></script></html>
