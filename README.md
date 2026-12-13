@@ -1,83 +1,141 @@
 # FeriaKit 3D
 
-**[Probar FeriaKit 3D / Open the live demo](https://feriakit-3d-uce.widestone8192.chatgpt.site)**
-
-[Español](#español) / [English](#english)
-
-![FeriaKit 3D, simulación de un stand de esquina](docs/feriakit.png)
+[**Abrir el simulador**](https://feriakit-3d-uce.widestone8192.chatgpt.site) · [Español](#español) · [English](#english)
 
 ## Español
 
-**¿Qué pasa cuando un cliente cambia el diseño y la cotización sigue igual?** Un proveedor puede ofrecer piezas que no tiene. FeriaKit 3D permite ajustar un stand de 3 × 3 m, comprobar existencias y calcular el presupuesto a partir de las piezas colocadas.
+### ¿Qué es FeriaKit 3D?
 
-### Prueba el ejemplo
+FeriaKit 3D es una aplicación web para diseñar un stand de feria de **3 × 3 metros** y calcular cuánto costaría montarlo. Mientras el usuario coloca paneles, mostradores y otros elementos, puede ver cómo queda el espacio, cuánto cuesta cada tipo de pieza y si hay suficientes unidades disponibles.
 
-Descarga y extrae el proyecto o clona el repositorio. Abre **index.html** en Chrome o Edge. Las bibliotecas vienen incluidas. La demostración funciona sin conexión.
+### ¿Por qué desarrollamos esta aplicación?
 
-1. Pulsa **Restablecer ejemplo**. Arrastra para girar el stand o cambia a la vista 2D.
-2. Hay seis paneles de $12 y dos mostradores de $25. El total es $122, pero solo hay un mostrador disponible. La descarga del CSV queda bloqueada.
-3. Pulsa **−** junto a Mostrador. El total pasa a $97 y puedes descargar la cotización.
-4. Abre **¿Qué hace cada algoritmo?** para ver operaciones reales. **Guardar SQLite** descarga una copia de los datos.
+Imaginemos que un cliente pide un segundo mostrador justo antes de aprobar el diseño. Si el proveedor lleva el plano, el inventario y el presupuesto por separado, puede actualizar el dibujo y olvidarse de sumar el nuevo mostrador. También podría ofrecer dos cuando solo tiene uno.
 
-5. Para probar otra solución, añade el **Mostrador compacto** de $18. El presupuesto queda en $115 y hay stock para las dos referencias.
-6. Selecciona **Mover en 2D**, pulsa una pieza y luego su destino. Vuelve al 3D para ver el resultado. Prueba el acabado **Andino** y **Deshacer**.
+Desarrollamos FeriaKit 3D para que el proveedor y el cliente puedan revisar juntos esos cambios **antes de aprobar la cotización**.
 
-**Archivos.** Guarda el diseño como JSON para abrirlo en otro equipo con el mismo catálogo. Con stock suficiente puedes exportar CSV o seleccionar **Imprimir / PDF** y elegir Guardar como PDF en el navegador. Vuelve al 3D antes de imprimir para incluir una imagen del stand.
+### ¿Cómo resolvemos el problema?
 
-### ¿Cómo funciona?
+Usamos las piezas del diseño para generar la cotización. Cada vez que agregamos o retiramos una pieza, la aplicación cuenta las unidades por código, consulta el precio y las existencias del catálogo y recalcula el total. Si falta algo, indica qué pieza falta y cuántas unidades se necesitan. Podemos probar otra distribución o sustituir una pieza y comparar el resultado.
 
-JavaScript procesa los datos. Three.js genera el stand con geometrías paramétricas. SQLite mediante sql.js guarda las referencias, el diseño y las colocaciones en memoria. El navegador conserva el borrador, las posiciones y el acabado en localStorage cuando está disponible. Al recargar se restablece la cámara. Si no hay WebGL, el visor proyecta la geometría con la CPU. Cada versión del catálogo define los precios vigentes.
+![Vista del stand de esquina con el catálogo de piezas y la cotización](docs/feriakit.png)
 
-| Algoritmo en [src/algoritmos.js](src/algoritmos.js) | Aplicación | Tiempo |
+### ¿Cómo se utiliza?
+
+1. [Abre el simulador](https://feriakit-3d-uce.widestone8192.chatgpt.site) y pulsa **Restablecer ejemplo**. Arrastra sobre el stand para verlo desde distintos ángulos.
+2. Revisa **Cotización**. El diseño pide dos mostradores del mismo modelo y solo hay uno disponible.
+3. Pulsa **−** junto a **Mostrador**. Después pulsa **+** junto a **Mostrador compacto**. El cliente conserva dos superficies de atención y el proveedor puede cubrir el pedido con las piezas disponibles.
+4. Pulsa **Mover en 2D**, selecciona un mueble y toca una posición libre. Vuelve con **Ver en 3D** y prueba el acabado **Andino**. Mover un mueble cambia su ubicación y mantiene el precio.
+5. Con al menos una pieza y sin faltantes, pulsa **Descargar CSV** o **Imprimir / PDF**. Para incluir la imagen del stand, imprime desde la vista 3D.
+
+| Cambio en el ejemplo | Cálculo en USD | Total | Disponibilidad |
+|---|---|---:|---|
+| Diseño inicial | 6 × 12 + 2 × 25 | $122 | Falta un mostrador. Exportación bloqueada |
+| Retiramos un mostrador | 6 × 12 + 25 | $97 | Se puede cotizar con un mostrador |
+| Agregamos el compacto | 6 × 12 + 25 + 18 | **$115** | Se puede cotizar con dos mostradores |
+
+**Resultado.** Con el cambio de modelo mantenemos los dos mostradores, resolvemos el faltante y reducimos el total en **$7** frente al diseño inicial.
+
+Para continuar en otro equipo, usa **Guardar diseño** y carga el archivo JSON con **Abrir diseño**. La aplicación vuelve a calcular el presupuesto con el catálogo que esté en uso. **Guardar SQLite** descarga una copia de la base de datos.
+
+### ¿Qué algoritmos usamos y dónde están?
+
+Abre **¿Qué hace cada algoritmo?** en el simulador para consultar las operaciones del ejemplo. Los siguientes enlaces llevan directamente a cada función comentada.
+
+| Función | Aplicación en FeriaKit 3D | Tiempo |
 |---|---|---|
-| A1 validarCatalogo | Detectar códigos duplicados con un conjunto | O(k) esperado |
-| A2 contar | Agrupar n piezas por código | O(n) esperado |
-| A3 sumar | Acumular importes en centavos | O(m) |
-| A4 ordenarPorImporte | Insertion Sort manual y estable | O(m) a O(m²) |
-| A5 cotizar | Verificar faltantes e integrar los cálculos | O(n + k + m²) esperado en el peor orden |
+| [A1 · validarCatalogo](src/algoritmos.js#L6) | Revisa los datos y detecta códigos duplicados con un conjunto (`Set`). | O(k) esperado |
+| [A2 · contar](src/algoritmos.js#L22) | Agrupa las piezas por código con un mapa (`Map`). Los seis paneles forman una sola fila. | O(n) esperado |
+| [A3 · sumar](src/algoritmos.js#L32) | Suma los importes en centavos para evitar redondeos intermedios. | O(m) |
+| [A4 · ordenarPorImporte](src/algoritmos.js#L41) | Ordena las filas de mayor a menor importe por inserción y conserva el orden de los empates. | O(m) a O(m²) |
+| [A5 · cotizar](src/algoritmos.js#L62) | Coordina los cálculos, compara cantidades con existencias y decide si se puede exportar. | O(n + k + m²) |
 
-k representa referencias del catálogo y m representa partidas distintas. El panel mide comparaciones de importes y escrituras del ordenamiento. El programa usa seis anclajes de pared y nueve posiciones interiores intercambiables. Los precios y existencias son ficticios. No incluye impuestos, transporte, reservas ni inventario compartido.
+`n` es el número de piezas colocadas, `k` el de referencias del catálogo y `m` el de filas cotizadas. A5 incluye el peor orden de entrada para A4 y supone acceso promedio constante a mapas y conjuntos.
 
-**Propuesta comercial.** Probar con montadores de ferias si les sirve cotizar cambios con su propio catálogo. Una suscripción por proveedor es una hipótesis pendiente de validar.
+### ¿Con qué lo construimos y qué alcance tiene?
 
-**Pruebas.** Con Node.js 20 o posterior, ejecuta `node --test` en la raíz. Para colaborar, consulta [la guía del equipo](docs/EQUIPO.md).
+Usamos **JavaScript** para los cálculos, **Three.js** para dibujar el stand y **SQLite** mediante **sql.js** para gestionar los datos en el navegador. El editor ofrece seis posiciones de pared y nueve interiores. Si WebGL no está disponible, el visor usa la CPU. El navegador conserva el borrador localmente cuando permite el almacenamiento.
 
-**Laboratorio.** [Protocolo de las 240 ejecuciones](docs/MEDICIONES.md) y [datos de las pruebas](docs/resultados.json). Para repetir el experimento ejecuta `node laboratorio/medir.js`.
+El prototipo usa precios y existencias ficticios. Los totales excluyen impuestos y transporte. Cada navegador trabaja por separado y la aplicación no reserva mercancía. Como siguiente paso proponemos probar el simulador con catálogos reales de proveedores de ferias y evaluar si les resultaría útil una suscripción.
+
+### ¿Cómo se ejecuta y se prueba el proyecto?
+
+- **Sin conexión.** [Descarga el ZIP](https://github.com/Erick1Estrada/FeriaKit-3D/archive/refs/heads/main.zip), extrae la carpeta completa y abre `index.html` en Chrome o Edge. Incluimos las bibliotecas necesarias.
+- **En equipo.** Con la rama `main` limpia, ejecuta `git pull --ff-only origin main` para recibir los cambios integrados. Consulta la [guía de colaboración](docs/EQUIPO.md) para trabajar en tu propia rama.
+- **Pruebas.** Con Node.js 20 o posterior, ejecuta `node --test` desde la raíz del proyecto.
+- **Laboratorio.** Ejecuta `node laboratorio/medir.js` para comparar burbuja, selección, inserción y Shell. Las [240 ejecuciones](docs/MEDICIONES.md) combinan cuatro algoritmos, cuatro tamaños, cinco distribuciones y tres repeticiones. Consulta los [resultados](docs/resultados.json). El cotizador utiliza inserción.
+
+---
 
 ## English
 
-**What happens when a customer changes the booth design but the quote stays the same?** A supplier may promise equipment that is unavailable. FeriaKit 3D lets a seller configure a 3 × 3 m exhibition booth, check stock and calculate a quote from the actual parts in the design.
+### What is FeriaKit 3D?
 
-### Try the demo
+FeriaKit 3D is a web app for designing a **3 × 3 metre exhibition booth** and estimating the cost of setting it up. As you add panels, counters and furniture, you can see the layout, the cost of each type of component and whether enough units are available.
 
-Clone the repository or extract the archive. Open **index.html** in Chrome or Edge. Dependencies are included for offline use. The interface is in Spanish.
+### Why did we build it?
 
-1. Click **Restablecer ejemplo** to load the sample. Drag to rotate or switch to the 2D plan.
-2. Six $12 panels and two $25 counters cost $122. Only one counter is in stock, so CSV export is disabled.
-3. Click **−** next to Mostrador. The quote drops to $97 and CSV export becomes available.
-4. Expand **¿Qué hace cada algoritmo?** to inspect operation counts. **Guardar SQLite** downloads a database snapshot.
+Imagine a customer asking for a second counter just before approving a design. A supplier working with separate drawings, stock lists and quotes might update the drawing and forget to charge for the extra counter. They might also promise two counters when only one is available.
 
-5. Add a compact counter for $18. Both counter types are available and the new quote is $115.
-6. Use **Mover en 2D** to select an item and its destination. Return to 3D, try the Andino finish or undo the last change.
+We built FeriaKit 3D so suppliers and customers can review changes together **before approving the quote**.
 
-**Files.** Use **Guardar diseño** and **Abrir diseño** to transfer a draft as JSON. With enough stock, print the quote or save it as a PDF from the browser. Switch to 3D first to include a rendering.
+### How does it solve the problem?
 
-### Implementation
+The design supplies the list of parts for the quote. Whenever you add or remove a component, the app counts units by item code, checks the catalog for prices and stock, and recalculates the total. If an item is short, the app identifies it and shows how many units are missing. You can then try a different layout or swap in an available model and compare the result.
 
-JavaScript checks catalog duplicates with a set, counts components with a map, sums integer cents and runs stable insertion sort by line amount. A5 checks each requested quantity against stock. See [the annotated functions](src/algoritmos.js). Sorting uses O(m) time for an already ordered list and O(m²) in the worst case, where m is the number of distinct lines.
+![Corner booth with the parts catalog and itemized quote](docs/feriakit.png)
 
-Three.js builds the scene from geometric primitives. SQLite runs in memory via sql.js. Local storage keeps the draft, finish and layout when available. The camera resets on reload. A CPU renderer handles devices without WebGL. Each browser has a separate draft. GitHub distributes code changes, not live inventory.
+### How do I use it?
 
-**Scope.** Six wall slots and nine interior positions define the editable footprint. Sample prices exclude taxes and delivery. This prototype does not reserve stock. A supplier subscription is a business hypothesis to test with exhibition contractors.
+The interface is in Spanish. The steps below use the labels shown on screen.
 
-**Tests.** Run `node --test` with Node.js 20 or later. Contributors work on separate branches and submit pull requests to main. Update a clean main branch with `git pull --ff-only origin main`.
+1. [Open the simulator](https://feriakit-3d-uce.widestone8192.chatgpt.site) and select **Restablecer ejemplo** to load the sample. Drag to rotate the booth.
+2. Check **Cotización**. The design calls for two standard counters, but only one is available.
+3. Click **−** next to **Mostrador**, then **+** next to **Mostrador compacto**. This keeps two service points in the booth using available stock.
+4. Choose **Mover en 2D**, select a piece of furniture and click an empty position. Use **Ver en 3D** to return and try the **Andino** finish. Moving an item leaves the price unchanged.
+5. Once the design contains at least one item and all items are in stock, select **Descargar CSV** to export a spreadsheet or **Imprimir / PDF** to print or save a PDF. Print from the 3D view to include a rendering.
 
-**Benchmark.** Run `node laboratorio/medir.js` to reproduce 240 timed runs across four sorting methods, four input sizes and five distributions. Each setting uses three repetitions on identical inputs. See [the measurements](docs/resultados.json).
+| Sample change | Calculation in USD | Total | Availability |
+|---|---|---:|---|
+| Initial design | 6 × 12 + 2 × 25 | $122 | One counter short. Export blocked |
+| Remove one counter | 6 × 12 + 25 | $97 | Ready to quote with one counter |
+| Add a compact counter | 6 × 12 + 25 + 18 | **$115** | Ready to quote with two counters |
+
+**Outcome.** Switching models keeps both counters, resolves the shortage and brings the total **$7 below** the original estimate.
+
+To continue on another computer, export a JSON file with **Guardar diseño** and load it with **Abrir diseño**. The app recalculates the quote using the current catalog. **Guardar SQLite** downloads a database snapshot.
+
+### Which algorithms do we use and where are they?
+
+Open **¿Qué hace cada algoritmo?** to inspect the operations in the simulator. Each link below leads to the annotated implementation.
+
+| Function | Role in FeriaKit 3D | Time |
+|---|---|---|
+| [A1 · validarCatalogo](src/algoritmos.js#L6) | Validates records and detects duplicate item codes with a `Set`. | Expected O(k) |
+| [A2 · contar](src/algoritmos.js#L22) | Groups components by code using a `Map` so six panels appear on one line. | Expected O(n) |
+| [A3 · sumar](src/algoritmos.js#L32) | Adds line totals in integer cents to avoid intermediate rounding. | O(m) |
+| [A4 · ordenarPorImporte](src/algoritmos.js#L41) | Uses stable insertion sort to list the largest line totals first. | O(m) to O(m²) |
+| [A5 · cotizar](src/algoritmos.js#L62) | Coordinates the calculations, checks shortages and determines whether export is available. | O(n + k + m²) |
+
+`n` counts placed components, `k` counts catalog entries and `m` counts distinct quote lines. A5 assumes the worst input order for A4 and constant average lookup time for maps and sets.
+
+### What powers the app and what are its limits?
+
+We use **JavaScript** for calculations, **Three.js** for the booth and **SQLite** through **sql.js** for in-browser data. The editor offers six wall slots and nine interior positions. A CPU renderer handles devices without WebGL. The browser saves drafts locally when storage is available.
+
+The prototype uses fictional prices and stock levels. Estimates exclude tax and delivery. Each browser works independently and the app does not reserve inventory. We propose testing the tool with suppliers’ own catalogs to assess whether a subscription would be useful.
+
+### How do I run and test the project?
+
+- **Offline use.** [Download the ZIP](https://github.com/Erick1Estrada/FeriaKit-3D/archive/refs/heads/main.zip), extract the entire folder and open `index.html` in Chrome or Edge. Dependencies are included.
+- **Team workflow.** From a clean `main` branch, run `git pull --ff-only origin main` to get merged changes. See the [contribution guide in Spanish](docs/EQUIPO.md) for the branch workflow.
+- **Tests.** Run `node --test` from the project root with Node.js 20 or later.
+- **Benchmark.** Run `node laboratorio/medir.js` to compare bubble, selection, insertion and Shell sort. The [240 runs](docs/MEDICIONES.md) cover four algorithms, four input sizes, five distributions and three repetitions. View the [results](docs/resultados.json). The quote uses insertion sort.
 
 ## Equipo / Team
 
-Erick, Jericó, Christian y Nahomy. Universidad Central del Ecuador, Algoritmos.
+Erick, Jericó, Christian y Nahomy · Universidad Central del Ecuador · Algoritmos
 
 ## Bibliotecas incluidas / Bundled libraries
 
-[Three.js 0.160.1](lib/LICENSE-THREE.txt) and [sql.js 1.13.0](lib/LICENSE-SQL.txt). Their licenses apply to the bundled libraries.
+[Three.js 0.160.1](lib/LICENSE-THREE.txt) · [sql.js 1.13.0](lib/LICENSE-SQL.txt)
