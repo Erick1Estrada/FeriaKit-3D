@@ -1,0 +1,7 @@
+node_modules/
+*.sqlite
+*.csv
+.env
+.env.*
+.DS_Store
+Thumbs.db
